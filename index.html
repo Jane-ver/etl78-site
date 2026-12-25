@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭлектроЛаборатория в СПб и ЛО — электроизмерения и испытания до 1000 В | etl78.ru</title>
+  <meta name="description" content="Приемо-сдаточные и периодические испытания электроустановок до 1000 В в Санкт-Петербурге и Ленинградской области. Официальный технический отчёт за 1–3 дня, выезд за 2 часа." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER (Sticky Glass)
+       ========================================================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="ЭлектроЛаборатория — на главную">
+        <svg class="logo__mark" width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <path d="M17 2L30 9.5V24.5L17 32L4 24.5V9.5L17 2Z" fill="#2454FF" fill-opacity="0.24" stroke="#3B82F6" stroke-width="2"/>
+          <path d="M18.5 8.5L11.5 18H16.8L15.5 25.5L22.5 16H17.2L18.5 8.5Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="logo__text">ЭлектроЛаборатория</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#prices" class="nav__link">Цены</a>
+        <a href="#clients" class="nav__link">Наши работы</a>
+        <a href="#protocols" class="nav__link">Блог</a>
+        <a href="#metrics" class="nav__link">О компании</a>
+        <a href="#office" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+79817747595" class="header__phone">+7 981 774-75-95</a>
+        <button type="button" class="btn btn--sm-primary" data-open-modal="Заказать звонок">
+          <span>Заказать звонок</span>
+          <svg class="btn__arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" data-close-drawer></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <span class="logo__text">ЭлектроЛаборатория</span>
+        <button type="button" class="mobile-drawer__close" data-close-drawer aria-label="Закрыть меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a href="#services" data-close-drawer>Услуги</a>
+        <a href="#prices" data-close-drawer>Цены</a>
+        <a href="#clients" data-close-drawer>Наши работы</a>
+        <a href="#protocols" data-close-drawer>Блог</a>
+        <a href="#metrics" data-close-drawer>О компании</a>
+        <a href="#office" data-close-drawer>Контакты</a>
+      </nav>
+      <div class="mobile-drawer__foot">
+        <a href="tel:+79817747595" class="mobile-drawer__phone">+7 981 774-75-95</a>
+        <p class="mobile-drawer__hours">Ежедневно с 8:00 до 20:00</p>
+        <button type="button" class="btn btn--primary btn--full" data-open-modal="Заказать звонок" data-close-drawer>
+          <span>Заказать звонок</span>
+          <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- =========================================================
+         01 · HERO (Central 3D Pulse Core + Interactive WOW Animation)
+         ========================================================= -->
+    <section class="hero" id="hero">
+      <canvas class="hero__particles" id="heroParticles" aria-hidden="true"></canvas>
+      <div class="hero__stage-3d" id="heroVisual" aria-hidden="true">
+        <img src="assets/hero-pulse.png" alt="" class="hero__pulse-img" />
+        <div class="pulse-rings" id="pulseRings">
+          <span class="pulse-ring pulse-ring--1"></span>
+          <span class="pulse-ring pulse-ring--2"></span>
+          <span class="pulse-ring pulse-ring--3"></span>
+          <span class="pulse-ring pulse-ring--surge" id="pulseSurge"></span>
+        </div>
+        <div class="core-aura"></div>
+      </div>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__head reveal">
+          <h1 class="hero__title">Электролаборатория в СПб и ЛО</h1>
+          <p class="hero__subtitle">Приемо-сдаточные и периодические испытания до 1000 В с официальным отчётом за 1–3 дня</p>
+        </div>
+
+        <div class="hero__stage">
+          <div class="hero-card hero-card--left reveal" style="--delay: 120ms">
+            <div class="hero-card__title">Выезд за 2 часа</div>
+            <div class="hero-card__desc">По всему СПб и ЛО без выходных</div>
+          </div>
+
+          <div class="hero-card hero-card--right reveal" style="--delay: 200ms">
+            <div class="hero-card__title">100% приёмка</div>
+            <div class="hero-card__desc">Документы для Ростехнадзора и МЧС</div>
+          </div>
+        </div>
+
+        <div class="hero__ctas reveal" style="--delay: 240ms">
+          <a href="#quote" class="btn btn--white" id="heroPrimaryCta">
+            <span>Рассчитать стоимость</span>
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#prices" class="btn btn--glass">
+            <span>Смотреть цены</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 · METRICS BENTO (Light + Vibrant Cobalt Cards)
+         ========================================================= -->
+    <section class="section section--white" id="metrics">
+      <div class="container">
+        <div class="split-head reveal">
+          <h2 class="h2">Точность измерений, за которую отвечаем по договору</h2>
+          <p class="lead">Работаем с заводами, ТРЦ, складами, клиниками, офисами и частными домами. Фиксируем точную стоимость до выезда и выдаём отчёты, которые принимают инспекторы</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--blue reveal" style="--delay: 0ms">
+            <div class="bento-card__top">
+              <div class="bento-card__val"><span class="counter" data-target="10" data-suffix="+">0</span> лет</div>
+              <span class="check-badge check-badge--white" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.6 7.3L5.6 10.3L11.4 4.1" stroke="#2454FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Опыта в электроизмерениях</h3>
+              <p class="bento-card__desc">Испытываем электроустановки любого масштаба и сложности</p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 80ms">
+            <div class="bento-card__top">
+              <div class="bento-card__val"><span class="counter" data-target="2" data-suffix="">0</span> часа</div>
+              <span class="check-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.6 7.3L5.6 10.3L11.4 4.1" stroke="#2454FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Срочный выезд инженера</h3>
+              <p class="bento-card__desc">Оперативно выезжаем на объект по СПб и области в день заявки</p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 160ms">
+            <div class="bento-card__top">
+              <div class="bento-card__val"><span class="counter" data-target="500" data-suffix="+">0</span></div>
+              <span class="check-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.6 7.3L5.6 10.3L11.4 4.1" stroke="#2454FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Сданных объектов</h3>
+              <p class="bento-card__desc">От квартир и офисов до складов Wildberries и ТРК «РИО»</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--blue reveal" style="--delay: 240ms">
+            <div class="bento-card__top">
+              <div class="bento-card__val"><span class="counter" data-target="100" data-suffix="%">0</span></div>
+              <span class="check-badge check-badge--white" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.6 7.3L5.6 10.3L11.4 4.1" stroke="#2454FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Успешных проверок</h3>
+              <p class="bento-card__desc">Технические отчёты строго по нормам ПУЭ, ПТЭЭП и ГОСТ</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 · REAL 6 SERVICES (Dark Obsidian + Mouse Spotlight)
+         ========================================================= -->
+    <section class="section section--obsidian" id="services">
+      <div class="container">
+        <div class="row-head reveal">
+          <h2 class="h2 h2--white">Услуги электролаборатории</h2>
+          <a href="#protocols" class="btn btn--outline-light">
+            <span>Все услуги и протоколы</span>
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card service-card--featured spotlight reveal" style="--delay: 0ms" data-open-modal="Электролаборатория">
+            <div class="service-card__top">
+              <span class="mono-num">01</span>
+              <h3 class="service-card__title">Электролаборатория</h3>
+              <p class="service-card__desc">Выполним измерения и испытания электроустановок по требованиям ПУЭ и ПТЭЭП</p>
+            </div>
+            <div class="service-card__foot">
+              <span class="service-tag">от 900 ₽ · 1–3 дня</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="service-card spotlight reveal" style="--delay: 60ms" data-open-modal="Обслуживание электрооборудования">
+            <div class="service-card__top">
+              <span class="mono-num">02</span>
+              <h3 class="service-card__title">Обслуживание электрооборудования</h3>
+              <p class="service-card__desc">Заключим договор на техническое обслуживание для своевременного проведения ТОиР</p>
+            </div>
+            <div class="service-card__foot">
+              <span class="service-tag">от 4 900 ₽</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="service-card spotlight reveal" style="--delay: 120ms" data-open-modal="Аутсорс специалистов">
+            <div class="service-card__top">
+              <span class="mono-num">03</span>
+              <h3 class="service-card__title">Аутсорс специалистов</h3>
+              <p class="service-card__desc">Назначим ответственного специалиста за электрохозяйство, предоставим документы</p>
+            </div>
+            <div class="service-card__foot">
+              <span class="service-tag">До и выше 1000 В</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="service-card spotlight reveal" style="--delay: 180ms" data-open-modal="Разработка однолинейных схем">
+            <div class="service-card__top">
+              <span class="mono-num">04</span>
+              <h3 class="service-card__title">Разработка однолинейных схем</h3>
+              <p class="service-card__desc">Начертим однолинейные схемы по требованиям ГОСТ, выполним адресацию линий</p>
+            </div>
+            <div class="service-card__foot">
+              <span class="service-tag">от 3 000 ₽</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="service-card spotlight reveal" style="--delay: 240ms" data-open-modal="Электромонтаж">
+            <div class="service-card__top">
+              <span class="mono-num">05</span>
+              <h3 class="service-card__title">Электромонтаж</h3>
+              <p class="service-card__desc">Предоставим расчёт затрат, подготовим договор и выполним электромонтажные работы</p>
+            </div>
+            <div class="service-card__foot">
+              <span class="service-tag">Под ключ</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="service-card spotlight reveal" style="--delay: 300ms" data-open-modal="Тепловизионный контроль">
+            <div class="service-card__top">
+              <span class="mono-num">06</span>
+              <h3 class="service-card__title">Тепловизионный контроль</h3>
+              <p class="service-card__desc">Выявим неисправности и перегрев слабых мест в электрических щитах и оборудовании</p>
+            </div>
+            <div class="service-card__foot">
+              <span class="service-tag">от 1 000 ₽</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 · PROCESS (Vibrant Royal Cobalt Screen)
+         ========================================================= -->
+    <section class="section section--cobalt" id="process">
+      <div class="section__wave" aria-hidden="true">
+        <img src="assets/cta-wave.png" alt="" />
+      </div>
+      <div class="container section__content">
+        <div class="split-head split-head--white reveal">
+          <h2 class="h2 h2--white">Как проходят электроизмерения</h2>
+          <p class="lead lead--white">Чёткий порядок работ — от звонка до готового прошитого технического отчёта за 1–3 рабочих дня</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal" style="--delay: 0ms">
+            <span class="step-card__num">01</span>
+            <h3 class="step-card__title">Заявка и смета</h3>
+            <p class="step-card__desc">Уточняем тип объекта и объём работ, фиксируем точную цену до выезда</p>
+          </article>
+          <article class="step-card reveal" style="--delay: 80ms">
+            <span class="step-card__num">02</span>
+            <h3 class="step-card__title">Выезд за 2 часа</h3>
+            <p class="step-card__desc">Приезжаем в удобное время — днём, ночью или в выходные без остановки работы</p>
+          </article>
+          <article class="step-card reveal" style="--delay: 160ms">
+            <span class="step-card__num">03</span>
+            <h3 class="step-card__title">Замеры на объекте</h3>
+            <p class="step-card__desc">Проводим испытания поверенными приборами по требованиям ПУЭ и ПТЭЭП</p>
+          </article>
+          <article class="step-card reveal" style="--delay: 240ms">
+            <span class="step-card__num">04</span>
+            <h3 class="step-card__title">Готовый отчёт</h3>
+            <p class="step-card__desc">Выдаём прошитый технический отчёт с протоколами и копиями аттестатов</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 · PROTOCOLS & TECH REPORT ACCORDION (Matches 35:716)
+         ========================================================= -->
+    <section class="section section--white" id="protocols">
+      <div class="container">
+        <div class="split-head split-head--protocols reveal">
+          <h2 class="h2">Выдаём полный пакет документов, который проходит проверку с первого раза</h2>
+          <p class="lead lead--short">Официальные протоколы с прошивкой и печатью</p>
+        </div>
+
+        <div class="accordion" id="protocolsAccordion">
+          <!-- Row 01 -->
+          <div class="acc-item reveal" style="--delay: 0ms">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <div class="acc-trigger__left">
+                <span class="acc-num">01</span>
+                <div>
+                  <div class="acc-title">Свидетельство о регистрации ЭТЛ и копии поверок</div>
+                  <div class="acc-sub">Прикладываем к каждому отчёту актуальные документы лаборатории и приборов</div>
+                </div>
+              </div>
+              <span class="acc-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body__inner acc-body__simple">
+                <p>В каждый технический отчёт подшиваем заверенные копии свидетельства о регистрации электролаборатории в Ростехнадзоре, действующие свидетельства о поверке всех измерительных приборов и удостоверения инженеров с группой допуска.</p>
+                <button type="button" class="btn btn--outline-dark" data-open-modal="Запросить копию свидетельства ЭТЛ">
+                  <span>Запросить копии документов</span>
+                  <svg class="btn__arrow" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 02 (Expanded by default, exact match to 35:716!) -->
+          <div class="acc-item is-open reveal" style="--delay: 60ms">
+            <button type="button" class="acc-trigger" aria-expanded="true">
+              <div class="acc-trigger__left">
+                <span class="acc-num">02</span>
+                <div>
+                  <div class="acc-title">8 базовых протоколов в составе технического отчёта</div>
+                </div>
+              </div>
+              <span class="acc-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body__inner acc-body__featured">
+                <div class="acc-featured__left">
+                  <div class="mini-kpis">
+                    <div class="mini-kpi">
+                      <div class="mini-kpi__val">8 видов</div>
+                      <div class="mini-kpi__sub">протоколов замеров</div>
+                    </div>
+                    <div class="mini-kpi">
+                      <div class="mini-kpi__val">1–3 дня</div>
+                      <div class="mini-kpi__sub">подготовка отчёта</div>
+                    </div>
+                    <div class="mini-kpi">
+                      <div class="mini-kpi__val">ГОСТ</div>
+                      <div class="mini-kpi__sub">и ПУЭ / ПТЭЭП</div>
+                    </div>
+                  </div>
+
+                  <div class="proto-chips">
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Сопротивление изоляции">Сопротивление изоляции <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Контур заземления">Контур заземления <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Петля «фаза-нуль»">Петля «фаза-нуль» <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Проверка УЗО">Проверка УЗО <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Аппараты защиты">Аппараты защиты <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Металлосвязь">Металлосвязь <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Визуальный осмотр">Визуальный осмотр <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="proto-chip" data-open-modal="Протокол: Замер освещённости">Замер освещённости <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </div>
+
+                  <div>
+                    <button type="button" class="btn btn--dark" data-open-modal="Получить образец технического отчёта">
+                      <span>Посмотреть образец отчёта</span>
+                      <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="acc-featured__media">
+                  <img src="assets/equipment.png" alt="Поверенные приборы электролаборатории: тепловизор и измеритель сопротивления изоляции" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 03 -->
+          <div class="acc-item reveal" style="--delay: 120ms">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <div class="acc-trigger__left">
+                <span class="acc-num">03</span>
+                <div>
+                  <div class="acc-title">Дефектная ведомость с понятными рекомендациями</div>
+                  <div class="acc-sub">Если находим нарушения, подробно расписываем узлы и помогаем оперативно их устранить</div>
+                </div>
+              </div>
+              <span class="acc-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body__inner acc-body__simple">
+                <p>Вместо сухих кодов ошибок даём понятный список дефектов с привязкой к конкретным щитам и линиям, фото термограмм при перегревах и расчёт стоимости устранения силами наших электромонтажников.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 04 -->
+          <div class="acc-item reveal" style="--delay: 180ms">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <div class="acc-trigger__left">
+                <span class="acc-num">04</span>
+                <div>
+                  <div class="acc-title">Повторные замеры и график периодических испытаний</div>
+                  <div class="acc-sub">Напоминаем о сроках следующей проверки, чтобы избежать штрафов и простоев</div>
+                </div>
+              </div>
+              <span class="acc-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-body__inner acc-body__simple">
+                <p>Фиксируем периодичность испытаний по ПТЭЭП (раз в 1–3 года в зависимости от типа помещения) и предоставляем гарантированную скидку на все повторные замеры для постоянных клиентов.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 · REAL PRICES BY OBJECT TYPE (Light Ice-Blue)
+         ========================================================= -->
+    <section class="section section--ice" id="prices">
+      <div class="container">
+        <div class="row-head reveal">
+          <h2 class="h2">Стоимость услуг по типам объектов</h2>
+          <a href="#quote" class="btn btn--outline-dark">
+            <span>Открыть полный прайс-лист</span>
+            <svg class="btn__arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="prices-grid">
+          <article class="price-card reveal" style="--delay: 0ms">
+            <div>
+              <h3 class="price-card__title">Жилые объекты</h3>
+              <div class="price-card__start">от 5 900 ₽</div>
+              <ul class="price-list">
+                <li><span>Квартиры</span><strong>от 5 900 ₽</strong></li>
+                <li><span>Частные дома, дачи</span><strong>от 9 000 ₽</strong></li>
+                <li><span>Многоквартирные дома</span><strong>от 12 000 ₽</strong></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--outline-dark btn--full" data-select-niche="Жилой объект">
+              <span>Рассчитать</span>
+              <svg class="btn__arrow" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+
+          <article class="price-card price-card--featured reveal" style="--delay: 80ms">
+            <div>
+              <h3 class="price-card__title">Административные и коммерческие</h3>
+              <div class="price-card__start">от 5 900 ₽</div>
+              <ul class="price-list">
+                <li><span>Аптеки</span><strong>от 5 900 ₽</strong></li>
+                <li><span>Офисы и магазины</span><strong>от 6 900 ₽</strong></li>
+                <li><span>Кафе и рестораны</span><strong>от 9 000 ₽</strong></li>
+                <li><span>АЗС</span><strong>от 12 000 ₽</strong></li>
+                <li><span>Гостиницы, санатории</span><strong>от 20 000 ₽</strong></li>
+                <li><span>Торговые центры</span><strong>от 25 000 ₽</strong></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--white btn--full" data-select-niche="Коммерческий объект">
+              <span>Рассчитать</span>
+              <svg class="btn__arrow" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+
+          <article class="price-card reveal" style="--delay: 160ms">
+            <div>
+              <h3 class="price-card__title">Социальные объекты</h3>
+              <div class="price-card__start">от 7 500 ₽</div>
+              <ul class="price-list">
+                <li><span>Медицинские учреждения</span><strong>от 7 500 ₽</strong></li>
+                <li><span>Образовательные учреждения</span><strong>от 8 000 ₽</strong></li>
+                <li><span>Спортивные сооружения</span><strong>от 8 000 ₽</strong></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--outline-dark btn--full" data-select-niche="Социальный объект">
+              <span>Рассчитать</span>
+              <svg class="btn__arrow" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+
+          <article class="price-card reveal" style="--delay: 240ms">
+            <div>
+              <h3 class="price-card__title">Промышленные объекты</h3>
+              <div class="price-card__start">от 15 000 ₽</div>
+              <ul class="price-list">
+                <li><span>Склады</span><strong>от 15 000 ₽</strong></li>
+                <li><span>Производственные здания</span><strong>от 20 000 ₽</strong></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--outline-dark btn--full" data-select-niche="Промышленный объект / склад">
+              <span>Рассчитать</span>
+              <svg class="btn__arrow" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+        </div>
+
+        <div class="price-rules reveal">
+          <span>Чем больше объём — тем выше скидка</span>
+          <span>Гарантированная скидка на повторные испытания</span>
+          <span class="price-rules__accent">Цена фиксирована при отклонении объёма до 10%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07 · OVERLAPPING CLIENT CIRCLES (Color on Hover!) + REAL REVIEWS
+         ========================================================= -->
+    <section class="section section--white" id="clients">
+      <div class="container">
+        <h2 class="h2 reveal">Нам доверяют федеральные сети и предприятия СПб</h2>
+
+        <div class="circles-row reveal" aria-label="Наши клиенты">
+          <div class="client-circle" style="--brand: #0079C2;" tabindex="0">
+            <svg class="client-logo" width="114" height="44" viewBox="0 0 114 44" fill="none">
+              <path d="M22 4C22 4 28.5 11.2 28.5 17.5C28.5 21.8 25.6 25 22 25C18.4 25 15.5 21.8 15.5 17.5C15.5 14.2 17.8 10.6 19.6 8.2C19.6 8.2 19.2 12.8 21.5 14.5C22.8 11.2 22 4 22 4Z" fill="currentColor"/>
+              <path d="M8 29H36V33H12V38H8V29Z" fill="currentColor"/>
+              <text x="42" y="29" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">ГАЗПРОМ</text>
+            </svg>
+            <p class="client-circle__cap">Аудит и замеры<br />объектов Газпром</p>
+          </div>
+
+          <div class="client-circle" style="--brand: #CB11AB;" tabindex="0">
+            <svg class="client-logo client-logo--wb" width="96" height="44" viewBox="0 0 96 44" fill="none">
+              <defs>
+                <linearGradient id="wbGrad" x1="0" y1="0" x2="96" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#CB11AB"/><stop offset="1" stop-color="#481173"/>
+                </linearGradient>
+              </defs>
+              <rect class="wb-bg" x="6" y="4" width="84" height="36" rx="11" fill="url(#wbGrad)"/>
+              <text x="48" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="1">WB</text>
+            </svg>
+            <p class="client-circle__cap">Испытания на складах<br />Wildberries</p>
+          </div>
+
+          <div class="client-circle" style="--brand: #E11D48;" tabindex="0">
+            <svg class="client-logo" width="96" height="44" viewBox="0 0 96 44" fill="none">
+              <circle cx="24" cy="22" r="12" stroke="currentColor" stroke-width="3"/>
+              <circle cx="24" cy="22" r="4.8" fill="currentColor"/>
+              <text x="44" y="28" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="0.8">РИО</text>
+            </svg>
+            <p class="client-circle__cap">Проверки силовых<br />сетей ТРК «РИО»</p>
+          </div>
+
+          <div class="client-circle" style="--brand: #1D4ED8;" tabindex="0">
+            <svg class="client-logo" width="104" height="44" viewBox="0 0 104 44" fill="none">
+              <path d="M18 10L28 15.8V27.4L18 33.2L8 27.4V15.8L18 10Z" stroke="currentColor" stroke-width="2.6"/>
+              <circle cx="18" cy="21.6" r="4" fill="currentColor"/>
+              <text x="36" y="27" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="17" letter-spacing="0.8">СТГТ</text>
+            </svg>
+            <p class="client-circle__cap">Испытания цехов<br />ООО «СТГТ»</p>
+          </div>
+
+          <div class="client-circle" style="--brand: #059669;" tabindex="0">
+            <svg class="client-logo" width="106" height="44" viewBox="0 0 106 44" fill="none">
+              <rect x="13" y="10" width="8" height="24" rx="2" fill="currentColor"/>
+              <rect x="5" y="18" width="24" height="8" rx="2" fill="currentColor"/>
+              <text x="37" y="27" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.3">ГПЦ №1</text>
+            </svg>
+            <p class="client-circle__cap">Измерения для<br />ГБУЗ «ГПЦ №1»</p>
+          </div>
+
+          <div class="client-circle" style="--brand: #15803D;" tabindex="0">
+            <svg class="client-logo" width="124" height="44" viewBox="0 0 124 44" fill="none">
+              <path d="M18 33V10L31 15.5L18 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="18" cy="34" rx="9" ry="2.5" fill="currentColor" fill-opacity="0.4"/>
+              <text x="38" y="27" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="0.3">GOLF SPB</text>
+            </svg>
+            <p class="client-circle__cap">Замеры сетей<br />Гольф-центра</p>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal" style="--delay: 0ms">
+            <p class="review-card__text">«Переехали в новый офис. Проложили свои розетки и кабеля. Главный инженер БЦ потребовал от нас провести испытание электроустановки и назначить квалифицированного ответственного за электрохозяйство. Инженер приехал в тот же день. Всё осмотрел, проверил, объяснил понятным языком и принялся за подготовку протокола. Главный инженер работы принял без лишних вопросов. Сотрудничеством довольны. Рекомендую»</p>
+            <div class="review-card__foot">
+              <div>
+                <div class="review-card__author">ООО «МАРС»</div>
+                <div class="review-card__role">Руководитель</div>
+              </div>
+              <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 80ms">
+            <p class="review-card__text">«Спасибо за сотрудничество! Идеально всё, в удобное время договорились и сделали — провели проверку всех линий и изоляции с составлением акта. Документ прислали вовремя. Цена ниже, чем у компаний рядом»</p>
+            <div class="review-card__foot">
+              <div>
+                <div class="review-card__author">Денис</div>
+                <div class="review-card__role">Электромонтажная фирма</div>
+              </div>
+              <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 160ms">
+            <p class="review-card__text">«Не первый раз обращаюсь в данную компанию, очень довольна. Работу выполняют качественно и в короткие сроки. Всегда идут навстречу клиенту»</p>
+            <div class="review-card__foot">
+              <div>
+                <div class="review-card__author">ООО «ВипГаз»</div>
+                <div class="review-card__role">Инженер</div>
+              </div>
+              <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         08 · LEAD CAPTURE CTA (3D Sapphire Wave Background + Real Contacts)
+         ========================================================= -->
+    <section class="section section--white section--cta-pad" id="quote">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner__bg" aria-hidden="true">
+            <img src="assets/cta-wave.png" alt="" />
+          </div>
+
+          <div class="cta-banner__inner">
+            <div class="cta-banner__info">
+              <h2 class="h2 h2--white h2--cta">Узнайте точную стоимость замеров по телефону или схеме</h2>
+              <p class="lead lead--white">Оставьте номер — дежурный инженер уточнит тип объекта, назовёт фиксированную цену и ближайшую дату выезда</p>
+
+              <div class="cta-contacts">
+                <div class="cta-contacts__item">
+                  <span>Телефон (ежедневно 8:00–20:00)</span>
+                  <a href="tel:+79817747595">+7 981 774-75-95</a>
+                </div>
+                <div class="cta-contacts__item">
+                  <span>Почта для смет и схем</span>
+                  <a href="mailto:agafonoff.post@yandex.ru">agafonoff.post@yandex.ru</a>
+                </div>
+                <div class="cta-contacts__item cta-contacts__item--wide">
+                  <span>Офис в Санкт-Петербурге</span>
+                  <strong>пр-кт Ветеранов, д. 114, к. 1, литер А, офис №25</strong>
+                </div>
+              </div>
+            </div>
+
+            <form class="lead-form" id="quoteForm" novalidate>
+              <h3 class="lead-form__title">Заявка на расчёт стоимости</h3>
+
+              <div class="field">
+                <label for="phoneInput">Телефон *</label>
+                <input id="phoneInput" name="phone" type="tel" placeholder="+7 (981) ___-__-__" autocomplete="tel" required data-phone-mask />
+                <span class="field__error" id="phoneError">Введите корректный номер телефона</span>
+              </div>
+
+              <div class="field">
+                <label for="nameInput">Ваше имя или тип объекта (необязательно)</label>
+                <input id="nameInput" name="name" type="text" placeholder="Например, Андрей · офис 150 м²" autocomplete="name" />
+              </div>
+
+              <label class="file-drop" for="schemeFile">
+                <input id="schemeFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.dwg,.xls,.xlsx" hidden />
+                <span class="file-drop__label" id="fileLabel">Прикрепить однолинейную схему или ТЗ</span>
+                <span class="file-drop__ext">PDF / JPG</span>
+              </label>
+
+              <button type="submit" class="btn btn--primary btn--full">
+                <span>Получить расчёт за 15 минут</span>
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <label class="consent">
+                <input type="checkbox" id="consentCheck" checked required />
+                <span>Согласен с <a href="#footer">Политикой конфиденциальности</a> и обработкой персональных данных</span>
+              </label>
+
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                <div class="form-success__icon">✓</div>
+                <div class="form-success__title">Заявка отправлена</div>
+                <p class="form-success__desc">Дежурный инженер свяжется с вами в течение 15 минут и назовёт точную стоимость работ</p>
+                <button type="button" class="btn btn--outline-dark" id="resetFormBtn">Отправить ещё одну заявку</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         09 · OFFICE MAP BEFORE FOOTER
+         ========================================================= -->
+    <section class="section section--white section--map" id="office">
+      <div class="container">
+        <h2 class="h2 reveal">Наш офис в Санкт-Петербурге</h2>
+
+        <div class="map-card-wrap reveal">
+          <img src="assets/map-spb.png" alt="Карта расположения офиса ЭлектроЛаборатории на проспекте Ветеранов, 114" class="map-bg" />
+
+          <div class="map-pin" aria-hidden="true">
+            <span class="map-pin__pulse"></span>
+            <span class="map-pin__pulse map-pin__pulse--2"></span>
+            <svg width="44" height="54" viewBox="0 0 46 56" fill="none">
+              <path d="M23 0C10.3 0 0 10.3 0 23C0 38.8 23 56 23 56C23 56 46 38.8 46 23C46 10.3 35.7 0 23 0Z" fill="#2454FF"/>
+              <circle cx="23" cy="22" r="9" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <div class="office-card">
+            <h3 class="office-card__title">ЭлектроЛаборатория · Офис</h3>
+            <p class="office-card__addr">г. Санкт-Петербург, пр-кт Ветеранов, д. 114, к. 1, литер А, цокольный этаж, офис №25</p>
+            <div class="office-card__meta">
+              <a href="tel:+79817747595" class="office-card__phone">+7 981 774-75-95 · Ежедневно 8:00–20:00</a>
+              <a href="mailto:agafonoff.post@yandex.ru" class="office-card__mail">agafonoff.post@yandex.ru</a>
+              <span class="office-card__geo">Выезд инженеров по всему СПб и Ленинградской области</span>
+            </div>
+            <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%BF%D1%80-%D0%BA%D1%82%20%D0%92%D0%B5%D1%82%D0%B5%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%2C%20%D0%B4.%20114" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              <span>Построить маршрут</span>
+              <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       10 · LIGHT FOOTER
+       ========================================================= -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#top" class="logo logo--dark">
+            <svg width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+              <path d="M17 2L30 9.5V24.5L17 32L4 24.5V9.5L17 2Z" fill="#2454FF" fill-opacity="0.12" stroke="#2454FF" stroke-width="2"/>
+              <path d="M18.5 8.5L11.5 18H16.8L15.5 25.5L22.5 16H17.2L18.5 8.5Z" fill="#2454FF"/>
+            </svg>
+            <span class="logo__text logo__text--dark">ЭлектроЛаборатория</span>
+          </a>
+          <p class="footer__addr">Офис: г. Санкт-Петербург, пр-кт Ветеранов, д. 114, к. 1, литер А, цокольный этаж, офис №25</p>
+          <p class="footer__addr">Юр. адрес: 198264, г. Санкт-Петербург, пр-кт Буденного 19, к1, стр1, 702</p>
+          <p class="footer__legal">ИНН 190107870374 · ОГРНИП 324784700012826</p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Навигация</h4>
+          <a href="#top">Главная</a>
+          <a href="#services">Услуги</a>
+          <a href="#prices">Цены</a>
+          <a href="#clients">Наши работы</a>
+          <a href="#protocols">Блог</a>
+          <a href="#metrics">О компании</a>
+          <a href="#office">Контакты</a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Услуги</h4>
+          <a href="#services">Электролаборатория</a>
+          <a href="#services">Обслуживание электрооборудования</a>
+          <a href="#services">Аутсорс специалистов</a>
+          <a href="#services">Разработка однолинейных схем</a>
+          <a href="#services">Электромонтаж</a>
+          <a href="#services">Тепловизионный контроль</a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Контакты</h4>
+          <a href="tel:+79817747595" class="footer__strong">+7 981 774-75-95</a>
+          <a href="mailto:agafonoff.post@yandex.ru">agafonoff.post@yandex.ru</a>
+          <span class="footer__muted">Ежедневно 8:00–20:00</span>
+          <span class="footer__muted">Telegram · VK · Max</span>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Электролаборатория etl78.ru</span>
+        <a href="#footer">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL (Callback / Service Quote)
+       ========================================================= -->
+  <div class="modal" id="callbackModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <h3 class="modal__title" id="modalTitle">Заказать звонок</h3>
+      <p class="modal__sub">Оставьте номер — инженер перезвонит через 15 минут и подскажет точную стоимость</p>
+
+      <form class="modal__form" id="modalForm" novalidate>
+        <div class="field">
+          <label for="modalPhone">Телефон *</label>
+          <input id="modalPhone" type="tel" placeholder="+7 (981) ___-__-__" required data-phone-mask />
+          <span class="field__error" id="modalPhoneError">Введите корректный номер телефона</span>
+        </div>
+        <div class="field">
+          <label for="modalName">Ваше имя (необязательно)</label>
+          <input id="modalName" type="text" placeholder="Как к вам обращаться" />
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">
+          <span>Перезвоните мне</span>
+          <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="modal__consent">Нажимая кнопку, вы соглашаетесь с Политикой конфиденциальности</p>
+      </form>
+
+      <div class="form-success" id="modalSuccess">
+        <div class="form-success__icon">✓</div>
+        <div class="form-success__title">Заявка принята</div>
+        <p class="form-success__desc">Мы уже передали ваш номер дежурному инженеру</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
