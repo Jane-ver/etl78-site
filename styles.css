@@ -439,7 +439,10 @@ button, input { font-family: inherit; }
   font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.028em;
-  color: var(--white);
+  background: linear-gradient(90deg, #FFFFFF 0%, #EDF4FF 46%, #9AC4FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .hero__subtitle {
   margin: 0 auto;
