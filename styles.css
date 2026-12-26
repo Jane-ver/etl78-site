@@ -334,10 +334,11 @@ button, input { font-family: inherit; }
   inset: -24px;
   z-index: 1;
   pointer-events: none;
-  transform-style: preserve-3d;
   will-change: transform;
 }
 .hero__pulse-img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -350,15 +351,15 @@ button, input { font-family: inherit; }
   100% { transform: scale(1.032) translateY(-14px); filter: brightness(1.12) saturate(1.2); }
 }
 
-/* 3D Perspective Electromagnetic Radar Rings radiating from the sphere */
+/* 3D Perspective Electromagnetic Radar Rings radiating cleanly above the image plane */
 .pulse-rings {
   position: absolute;
+  z-index: 2;
   left: 50%;
   top: 58%;
   width: 680px;
   height: 680px;
-  transform: translate(-50%, -50%) rotateX(69deg);
-  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) perspective(900px) rotateX(69deg);
   pointer-events: none;
 }
 .pulse-ring {
@@ -1522,7 +1523,7 @@ button, input { font-family: inherit; }
     -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 54%, transparent 100%);
     mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 54%, transparent 100%);
   }
-  .pulse-rings { top: 274px; width: 410px; height: 410px; }
+  .pulse-rings { top: 284px; width: 310px; height: 310px; }
   .core-aura { top: 266px; width: 280px; height: 280px; }
   .hero__stage {
     margin-top: 204px;
