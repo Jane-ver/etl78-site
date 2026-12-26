@@ -1624,22 +1624,36 @@ button, input { font-family: inherit; }
   .bento-grid, .prices-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .bento-card { min-height: auto; padding: 20px; gap: 16px; }
 
-  /* Mobile Horizontal Swipe Sliders with peeking 2nd card (Services & Process) */
+  /* Mobile Horizontal Swipe Sliders: smooth glide, zero vertical jump or top clipping */
   .services-grid,
   .steps-grid {
     display: flex;
     flex-wrap: nowrap;
+    align-items: stretch;
     gap: 10px;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    overflow-y: visible;
+    scroll-snap-type: x proximity;
     scroll-padding-left: 10px;
     margin: 0 -10px;
-    padding: 4px 10px 8px;
+    padding: 8px 10px 12px;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
   }
   .services-grid::-webkit-scrollbar,
   .steps-grid::-webkit-scrollbar { display: none; }
+
+  .services-grid .reveal,
+  .steps-grid .reveal {
+    opacity: 1;
+    transform: none;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .service-card:hover,
+  .step-card:hover {
+    transform: none;
+  }
 
   .service-card {
     flex: 0 0 82%;
