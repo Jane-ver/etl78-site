@@ -327,3 +327,26 @@ if (clientsTrack) {
   syncMarquee();
   window.addEventListener('resize', syncMarquee);
 }
+
+// 13. Floating Contact Widget (Telegram, Max, Email)
+const contactFab = document.getElementById('contactFab');
+const contactFabBtn = document.getElementById('contactFabBtn');
+const contactFabMenu = document.getElementById('contactFabMenu');
+
+if (contactFab && contactFabBtn && contactFabMenu) {
+  const setFab = (open) => {
+    contactFab.classList.toggle('is-open', open);
+    contactFabBtn.setAttribute('aria-expanded', String(open));
+    contactFabMenu.setAttribute('aria-hidden', String(!open));
+  };
+  contactFabBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setFab(!contactFab.classList.contains('is-open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (!contactFab.contains(e.target)) setFab(false);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setFab(false);
+  });
+}
