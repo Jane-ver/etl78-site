@@ -1505,7 +1505,7 @@ button, input { font-family: inherit; }
     min-height: auto;
     background: linear-gradient(180deg, #020612 0%, #051133 40%, #0E34A8 76%, #1D55F0 100%);
   }
-  .hero__inner { min-height: auto; padding-top: 88px; padding-bottom: 56px; justify-content: flex-start; }
+  .hero__inner { min-height: auto; padding-top: 128px; padding-bottom: 56px; justify-content: flex-start; }
   .hero__head { max-width: 100%; }
   .hero__stage-3d {
     inset: 0;
@@ -1517,7 +1517,7 @@ button, input { font-family: inherit; }
     width: calc(100% + 120px);
     max-width: none;
     height: 470px;
-    margin-top: 52px;
+    margin-top: 92px;
     object-fit: cover;
     object-position: center 48%;
     -webkit-mask-image: radial-gradient(ellipse 74% 60% at 50% 47%, #000 28%, transparent 90%);
@@ -1526,8 +1526,8 @@ button, input { font-family: inherit; }
   .hero__vignette {
     background: linear-gradient(180deg, rgba(2, 6, 18, 0.86) 0%, rgba(5, 17, 51, 0.18) 32%, rgba(14, 52, 168, 0) 62%, rgba(26, 78, 232, 0.85) 88%, #1D55F0 100%);
   }
-  .pulse-rings { top: 284px; width: 310px; height: 310px; }
-  .core-aura { top: 266px; width: 280px; height: 280px; }
+  .pulse-rings { top: 324px; width: 310px; height: 310px; }
+  .core-aura { top: 306px; width: 280px; height: 280px; }
   .hero__stage {
     margin-top: 204px;
     margin-bottom: 14px;
