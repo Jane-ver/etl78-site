@@ -261,11 +261,13 @@ button, input { font-family: inherit; }
   position: absolute;
   top: 0; right: 0; bottom: 0;
   width: min(320px, 86vw);
+  height: 100dvh;
   background: #07122E;
-  padding: 24px;
+  padding: 18px 20px max(20px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  overflow-y: auto;
   transform: translateX(100%);
   transition: transform 0.34s var(--ease);
 }
@@ -274,9 +276,19 @@ button, input { font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+}
+.mobile-drawer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--white);
 }
 .mobile-drawer__close {
-  width: 40px; height: 40px;
+  width: 36px; height: 36px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
@@ -284,31 +296,59 @@ button, input { font-family: inherit; }
   display: grid;
   place-items: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .mobile-drawer__nav {
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 .mobile-drawer__nav a {
-  padding: 13px 12px;
-  font-size: 17px;
+  padding: 10px 10px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--white);
-  border-radius: 12px;
-  transition: background 0.2s ease;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-.mobile-drawer__nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.mobile-drawer__nav a:hover { background: rgba(255, 255, 255, 0.08); color: #4B7BFF; }
+.mobile-drawer__foot {
+  margin-top: auto;
+  padding-top: 18px;
+}
 .mobile-drawer__phone {
   display: block;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--white);
 }
 .mobile-drawer__hours {
-  margin: 4px 0 16px;
-  font-size: 13px;
+  margin: 3px 0 12px;
+  font-size: 12px;
   color: var(--ink-light);
+}
+.mobile-drawer__socials {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.drawer-social {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(36, 84, 255, 0.35);
+  transition: transform 0.25s var(--ease), background 0.22s ease;
+}
+.drawer-social:hover {
+  transform: translateY(-2px);
+  background: #3362FF;
 }
 
 /* =========================================================
