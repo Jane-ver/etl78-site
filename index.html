@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -883,6 +883,45 @@
         <p class="form-success__desc">Мы уже передали ваш номер дежурному инженеру</p>
       </div>
     </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING CONTACT WIDGET (Telegram, Max, Email)
+       ========================================================= -->
+  <div class="contact-fab" id="contactFab">
+    <div class="contact-fab__menu" id="contactFabMenu" aria-hidden="true">
+      <a href="https://t.me/etl78_ru" target="_blank" rel="noopener noreferrer" class="fab-item" style="--d: 0ms">
+        <span class="fab-item__label">Telegram</span>
+        <span class="fab-item__icon fab-item__icon--tg" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21.2 4.3L2.8 11.4C1.5 11.9 1.5 12.7 2.5 13L7.2 14.5L18.1 7.6C18.6 7.3 19.1 7.5 18.7 7.8L9.9 15.8L9.6 20.6C10.1 20.6 10.3 20.4 10.6 20.1L12.9 17.9L17.6 21.4C18.5 21.9 19.1 21.6 19.3 20.6L22.3 6.2C22.6 4.9 21.8 4.1 21.2 4.3Z" fill="currentColor"/></svg>
+        </span>
+      </a>
+      <a href="https://max.ru/u/f9LHodD0cOIATK04JlASVwcRjHsU_Pi2rK5wAz5E0LxTVc9JZszGBmDG1ME" target="_blank" rel="noopener noreferrer" class="fab-item" style="--d: 45ms">
+        <span class="fab-item__label">Max</span>
+        <span class="fab-item__icon fab-item__icon--max" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3C7.03 3 3 6.82 3 11.53C3 14.2 4.29 16.58 6.32 18.14L5.6 21.2L9.06 19.62C9.99 19.9 10.98 20.06 12 20.06C16.97 20.06 21 16.24 21 11.53C21 6.82 16.97 3 12 3ZM12 15.6C9.75 15.6 7.93 13.78 7.93 11.53C7.93 9.28 9.75 7.46 12 7.46C14.25 7.46 16.07 9.28 16.07 11.53C16.07 13.78 14.25 15.6 12 15.6Z" fill="currentColor"/></svg>
+        </span>
+      </a>
+      <a href="mailto:agafonoff.post@yandex.ru" class="fab-item" style="--d: 90ms">
+        <span class="fab-item__label">Почта</span>
+        <span class="fab-item__icon fab-item__icon--mail" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4.5 7L12 12.6L19.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <button type="button" class="contact-fab__btn" id="contactFabBtn" aria-label="Связаться с нами" aria-expanded="false">
+      <span class="contact-fab__pulse" aria-hidden="true"></span>
+      <svg class="contact-fab__ico contact-fab__ico--chat" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 11.5C20 15.64 16.42 19 12 19C10.62 19 9.32 18.67 8.19 18.09L4 19.5L5.22 15.96C4.45 14.68 4 13.15 4 11.5C4 7.36 7.58 4 12 4C16.42 4 20 7.36 20 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9.2" cy="11.5" r="1.1" fill="currentColor"/>
+        <circle cx="12" cy="11.5" r="1.1" fill="currentColor"/>
+        <circle cx="14.8" cy="11.5" r="1.1" fill="currentColor"/>
+      </svg>
+      <svg class="contact-fab__ico contact-fab__ico--close" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
 
   <script src="script.js"></script>
