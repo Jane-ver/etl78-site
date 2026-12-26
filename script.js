@@ -6,11 +6,11 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// 2. Smooth Scroll Reveal (Hero reveals immediately on load; rest on scroll)
-document.querySelectorAll('#hero .reveal').forEach((el) => {
+// 2. Smooth Scroll Reveal (Hero + 2nd section heading reveal immediately; rest trigger early so zero blank gaps)
+document.querySelectorAll('#hero .reveal, #metrics .split-head.reveal').forEach((el) => {
   requestAnimationFrame(() => el.classList.add('is-visible'));
 });
-const reveals = document.querySelectorAll('.reveal:not(#hero .reveal)');
+const reveals = document.querySelectorAll('.reveal:not(#hero .reveal):not(#metrics .split-head.reveal)');
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -18,7 +18,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+}, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 reveals.forEach((el) => revealObserver.observe(el));
 
 // 3. Animated Counters for Metrics Section
