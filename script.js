@@ -303,3 +303,27 @@ burgerBtn?.addEventListener('click', openDrawer);
 document.querySelectorAll('[data-close-drawer]').forEach((el) => {
   el.addEventListener('click', closeDrawer);
 });
+
+// 12. Infinite Marquee Clone for Client Circles on Mobile (<= 960px)
+const clientsTrack = document.getElementById('clientsTrack');
+if (clientsTrack) {
+  const syncMarquee = () => {
+    const isMobile = window.innerWidth <= 960;
+    const hasClones = clientsTrack.dataset.cloned === 'true';
+    if (isMobile && !hasClones) {
+      const originals = Array.from(clientsTrack.children);
+      originals.forEach((node) => {
+        const clone = node.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.marqueeClone = 'true';
+        clientsTrack.appendChild(clone);
+      });
+      clientsTrack.dataset.cloned = 'true';
+    } else if (!isMobile && hasClones) {
+      clientsTrack.querySelectorAll('[data-marquee-clone]').forEach((n) => n.remove());
+      clientsTrack.dataset.cloned = 'false';
+    }
+  };
+  syncMarquee();
+  window.addEventListener('resize', syncMarquee);
+}
