@@ -1612,6 +1612,12 @@ button, input { font-family: inherit; }
   .hero__subtitle { font-size: 14px; }
   .hero__ctas { gap: 8px; }
   .hero__ctas .btn { flex: 1 1 auto; padding: 13px 14px; font-size: 14px; }
+  .hero__ctas .btn--glass {
+    background: #07122E;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--white);
+    box-shadow: 0 10px 24px rgba(3, 8, 24, 0.28);
+  }
   .btn { white-space: normal; text-align: center; padding: 13px 16px; }
 
   /* Compact cards */
