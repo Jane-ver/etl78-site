@@ -350,3 +350,21 @@ if (contactFab && contactFabBtn && contactFabMenu) {
     if (e.key === 'Escape') setFab(false);
   });
 }
+
+// 14. Russian Typograph: bind hanging prepositions & conjunctions with NBSP
+(() => {
+  const re = /(^|[\s«(])(в|во|и|с|со|к|ко|о|об|у|а|на|по|до|за|от|из|не|ни|но|да|же|ли|бы|то|для|при|без|под|над|про|или)\s+/gi;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const tag = node.parentElement?.tagName;
+      if (!tag || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+      return node.nodeValue && node.nodeValue.trim().length > 2 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+    }
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((n) => {
+    // Run twice to catch consecutive short words like "в и" or "и с"
+    n.nodeValue = n.nodeValue.replace(re, '$1$2\u00A0').replace(re, '$1$2\u00A0');
+  });
+})();
